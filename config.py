@@ -15,7 +15,7 @@ class Settings:
     database_url: str = os.getenv("DATABASE_URL", "sqlite:///intent_layer_dev.sqlite3")
     redis_url: str = os.getenv("REDIS_URL", "").strip()
     openai_api_key: str = os.getenv("OPENAI_API_KEY", "").strip()
-    openai_model: str = os.getenv("OPENAI_MODEL", "gpt-5.5").strip()
+    openai_model: str = os.getenv("OPENAI_MODEL", "gpt-5.6").strip()
     compiler_version: str = os.getenv("COMPILER_VERSION", "1.0.0")
     daily_session_limit: int = int(os.getenv("DAILY_SESSION_LIMIT", "20"))
     daily_ip_limit: int = int(os.getenv("DAILY_IP_LIMIT", "60"))

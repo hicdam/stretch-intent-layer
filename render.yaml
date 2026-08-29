@@ -2,7 +2,7 @@ services:
   - type: web
     name: stretch-intent-layer
     runtime: docker
-    plan: starter
+    plan: 0.5c-512mb
     healthCheckPath: /api/health
     envVars:
       - key: APP_ENV
@@ -19,7 +19,7 @@ services:
       - key: OPENAI_API_KEY
         sync: false
       - key: OPENAI_MODEL
-        value: gpt-5.5
+        value: gpt-5.6
       - key: SECRET_KEY
         generateValue: true
       - key: HASH_SALT
@@ -32,14 +32,19 @@ services:
         value: 60
       - key: MIN_SECONDS_BETWEEN_REQUESTS
         value: 2
+      - key: MAX_INPUT_CHARS
+        value: 12000
+      - key: STORE_NON_CONSENT_METADATA
+        value: true
       - key: ALLOW_LOCAL_FALLBACK
         value: false
 
   - type: keyvalue
     name: stretch-intent-rate-limit
+    plan: 256mb
     ipAllowList: []
 
 databases:
   - name: stretch-intent-db
-    plan: basic-256mb
+    plan: 0.5c-1g
     connectionPool: pgbouncer
